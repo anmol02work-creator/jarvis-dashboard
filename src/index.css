@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+    background-color: #03060c;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(6, 10, 18, 0.35);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(56, 86, 128, 0.45);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(34, 211, 238, 0.6);
+  }
+}
+
+@layer components {
+  .hud-grid {
+    background-image:
+      linear-gradient(to right, rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .hud-panel {
+    @apply rounded-2xl border border-hud-border/75 bg-[#080E19]/85 backdrop-blur-xl;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.045),
+      0 14px 36px -20px rgba(0, 0, 0, 0.85);
+  }
+
+  .hud-panel-interactive {
+    @apply hud-panel transition-all duration-300 ease-out hover:border-cyan-500/40 hover:bg-[#0B1322]/90;
+  }
+
+  .hud-label {
+    @apply font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-slate-400;
+  }
+
+  .hud-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider;
+  }
+}
+
+/* Smooth stage crossfade & scale */
+@keyframes stageEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.stage-enter {
+  animation: stageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.dag-edge-active {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 1.2s linear infinite;
+}
